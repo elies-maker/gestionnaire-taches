@@ -31,7 +31,11 @@ def terminer_tache():
     if len(taches) == 0:
         return
 
-    numero = int(input("Numéro de la tâche terminée : "))
+    try:
+        numero = int(input("Numéro de la tâche terminée : "))
+    except ValueError:
+        print("Veuillez entrer un nombre.")
+        return
 
     if 1 <= numero <= len(taches):
         taches[numero - 1]["terminee"] = True
@@ -45,7 +49,11 @@ def supprimer_tache():
     if len(taches) == 0:
         return
 
-    numero = int(input("Numéro de la tâche à supprimer : "))
+    try:
+        numero = int(input("Numéro de la tâche à supprimer : "))
+    except ValueError:
+        print("Veuillez entrer un nombre.")
+        return
 
     if 1 <= numero <= len(taches):
         taches.pop(numero - 1)
