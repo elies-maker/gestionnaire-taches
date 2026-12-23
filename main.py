@@ -39,11 +39,28 @@ def terminer_tache():
     else:
         print("Numéro invalide.")
 
+def supprimer_tache():
+    afficher_taches()
+
+    if len(taches) == 0:
+        return
+
+    numero = int(input("Numéro de la tâche à supprimer : "))
+
+    if 1 <= numero <= len(taches):
+        taches.pop(numero - 1)
+        print("Tâche supprimée !")
+    else:
+        print("Numéro invalide.")
+
+
+
 while True:
     print("\n1. Ajouter une tâche")
     print("2. Afficher les tâches")
     print("3. Terminer une tâche")
-    print("4. Quitter")
+    print("4. Supprimer une tâche")
+    print("5. Quitter")
 
     choix = input("Votre choix : ")
 
@@ -54,6 +71,8 @@ while True:
     elif choix == "3":
         terminer_tache()
     elif choix == "4":
+        supprimer_tache()
+    elif choix == "5":
         print("Au revoir !")
         break
     else:
